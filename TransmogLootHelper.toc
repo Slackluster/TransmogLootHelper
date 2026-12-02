@@ -1,4 +1,4 @@
-## Interface: 16001, 120105
+## Interface: 16001, 120107
 ## Title: |cff3FC7EBTransmog Loot Helper|r
 ## Author: Slackluster
 ## Notes: Adds icons to your items to show their collection status
