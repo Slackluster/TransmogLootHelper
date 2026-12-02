@@ -925,46 +925,22 @@ function app:HookItemOverlay()
 		if not BankFrame or not BankFrame:IsVisible() then return end
 
 		RunNextFrame(function()
-			if app.Forever then
-				for itemButton in BankPanel:EnumerateValidItems() do
-					if not itemButton.TLHOverlay then
-						itemButton.TLHOverlay = CreateFrame("Frame", nil, itemButton)
-						itemButton.TLHOverlay:SetAllPoints(itemButton)
-					end
-
-					local bagID = itemButton:GetBankTabID()
-					local slotID = itemButton:GetContainerSlotID()
-					local itemLocation = ItemLocation:CreateFromBagAndSlot(bagID, slotID)
-
-					if C_Item.DoesItemExist(itemLocation) then
-						local itemLink = C_Item.GetItemLink(itemLocation)
-						local containerInfo = C_Container.GetContainerItemInfo(bagID, slotID)
-						app:ApplyItemOverlay(itemButton.TLHOverlay, itemLink, itemLocation, containerInfo)
-					else
-						app:ApplyItemOverlay(itemButton.TLHOverlay, nil)
-					end
+			for itemButton in BankPanel:EnumerateValidItems() do
+				if not itemButton.TLHOverlay then
+					itemButton.TLHOverlay = CreateFrame("Frame", nil, itemButton)
+					itemButton.TLHOverlay:SetAllPoints(itemButton)
 				end
-			elseif app.Retail then
-				for i = 1, 98 do
-					local itemButton = BankPanel:FindItemButtonByContainerSlotID(i)
-					if itemButton then
-						if not itemButton.TLHOverlay then
-							itemButton.TLHOverlay = CreateFrame("Frame", nil, itemButton)
-							itemButton.TLHOverlay:SetAllPoints(itemButton)
-						end
 
-						local itemLocation
-						if BankPanel.selectedTabID then
-							itemLocation = ItemLocation:CreateFromBagAndSlot(BankPanel.selectedTabID, i)
-						end
-						if itemLocation and C_Item.DoesItemExist(itemLocation) then
-							local itemLink = C_Item.GetItemLink(itemLocation)
-							local containerInfo = C_Container.GetContainerItemInfo(BankPanel.selectedTabID, i)
-							app:ApplyItemOverlay(itemButton.TLHOverlay, itemLink, itemLocation, containerInfo)
-						else
-							app:ApplyItemOverlay(itemButton.TLHOverlay, nil)
-						end
-					end
+				local bagID = itemButton:GetBankTabID()
+				local slotID = itemButton:GetContainerSlotID()
+				local itemLocation = ItemLocation:CreateFromBagAndSlot(bagID, slotID)
+
+				if C_Item.DoesItemExist(itemLocation) then
+					local itemLink = C_Item.GetItemLink(itemLocation)
+					local containerInfo = C_Container.GetContainerItemInfo(bagID, slotID)
+					app:ApplyItemOverlay(itemButton.TLHOverlay, itemLink, itemLocation, containerInfo)
+				else
+					app:ApplyItemOverlay(itemButton.TLHOverlay, nil)
 				end
 			end
 		end)
@@ -1045,13 +1021,8 @@ function app:HookItemOverlay()
 
 	local function mailboxOverlay()
 		if not app.MailboxHook then
-			if app.Forever then
-				hooksecurefunc(InboxFrame, "Update", mailboxOverlay)
-				hooksecurefunc(OpenMailFrame, "Update", mailboxOverlay)
-			elseif app.Retail then
-				InboxPrevPageButton:HookScript("OnClick", function() mailboxOverlay() C_Timer.After(0.1, mailboxOverlay) end)
-				InboxNextPageButton:HookScript("OnClick", function() mailboxOverlay() C_Timer.After(0.1, mailboxOverlay) end)
-			end
+			hooksecurefunc(InboxFrame, "Update", mailboxOverlay)
+			hooksecurefunc(OpenMailFrame, "Update", mailboxOverlay)
 
 			for i = 1, 7 do
 				local itemButton = _G["MailItem" .. i .. "Button"]
