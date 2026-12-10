@@ -7,12 +7,10 @@ app.Event:Register("ADDON_LOADED", function(addOnName, containsBindings)
 	EventUtil.ContinueOnAddOnLoaded("Baganator", function()
 		Baganator.API.RegisterCornerWidget("Transmog Loot Helper", "transmogloothelper",
 			function(icon, itemDetails)
-				if not C_Item.IsItemDataCachedByID(itemDetails.itemID) then
-					C_Item.RequestLoadItemDataByID(itemDetails.itemID)
-					return
+				if not itemDetails.itemLink then
+					return app:ApplyItemOverlay(icon.overlay, nil)
 				end
-				app:ApplyItemOverlay(icon.overlay, itemDetails.itemLink, nil, { hasLoot = itemDetails.hasLoot }, true, itemDetails)
-				return icon:IsShown()
+				return app:ApplyItemOverlay(icon.overlay, itemDetails.itemLink, nil, { hasLoot = itemDetails.hasLoot }, true, itemDetails)
 			end,
 			function(itemButton)
 				local overlay = CreateFrame("Frame", nil, itemButton)
