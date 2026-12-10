@@ -392,28 +392,29 @@ function app:ApplyItemOverlay(overlay, itemLink, itemLocation, containerInfo, ba
 						overlay.texture:SetRotation(0)
 					end
 				elseif bagAddon and C_AddOns.IsAddOnLoaded("Baganator") and Baganator.API.GetCurrentCornerForWidget then
+					local corner = Baganator.API.GetCurrentCornerForWidget("transmogloothelper")
 					if style > 2 then
 						overlay.texture:ClearAllPoints()
 						overlay.texture:SetSize(14, 14)
-						if Baganator.API.GetCurrentCornerForWidget("transmogloothelper") == "top_left" then
+						if corner == "top_left" then
 							overlay.texture:SetPoint("CENTER", overlay.icon, 3, -3)
-						elseif Baganator.API.GetCurrentCornerForWidget("transmogloothelper") == "top_right" then
+						elseif corner == "top_right" then
 							overlay.texture:SetPoint("CENTER", overlay.icon, -3, -3)
-						elseif Baganator.API.GetCurrentCornerForWidget("transmogloothelper") == "bottom_left" then
+						elseif corner == "bottom_left" then
 							overlay.texture:SetPoint("CENTER", overlay.icon, 3, 3)
-						elseif Baganator.API.GetCurrentCornerForWidget("transmogloothelper") == "bottom_right" then
+						elseif corner == "bottom_right" then
 							overlay.texture:SetPoint("CENTER", overlay.icon, -3, 3)
 						end
 					end
 
 					if style == 4 then
-						if Baganator.API.GetCurrentCornerForWidget("transmogloothelper") == "top_left" then
+						if corner == "top_left" then
 							overlay.texture:SetRotation(math.pi/2)
-						elseif Baganator.API.GetCurrentCornerForWidget("transmogloothelper") == "top_right" then
+						elseif corner == "top_right" then
 							overlay.texture:SetRotation(0)
-						elseif Baganator.API.GetCurrentCornerForWidget("transmogloothelper") == "bottom_left" then
+						elseif corner == "bottom_left" then
 							overlay.texture:SetRotation(math.pi)
-						elseif Baganator.API.GetCurrentCornerForWidget("transmogloothelper") == "bottom_right" then
+						elseif corner == "bottom_right" then
 							overlay.texture:SetRotation(-math.pi/2)
 						end
 					else
