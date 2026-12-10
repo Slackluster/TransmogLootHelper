@@ -20,7 +20,6 @@ app.Event:Register("ADDON_LOADED", function(addOnName, containsBindings)
 	app:HookItemOverlay()
 end)
 
-
 ------------------
 -- ITEM OVERLAY --
 ------------------
@@ -180,6 +179,10 @@ function app:ApplyItemOverlay(overlay, itemLink, itemLocation, containerInfo, ba
 			app.OverlayCache["item:4"] = { itemEquipLoc = "Container", bindType = 0, itemQuality = 4, hasItemLocation = false, color = "red" }
 		elseif not app.OverlayCache[itemLink] or (hasItemLocation and app.OverlayCache[itemLink].hasItemLocation == false) then
 			local itemName, _, itemQuality, _, _, _, _, _, itemEquipLoc, _, _, classID, subclassID, bindType, _, _, _ = C_Item.GetItemInfo(itemLink)
+			if not itemName then
+				hideOverlay()
+				return
+			end
 
 			if containerInfo and containerInfo.hasLoot then
 				itemEquipLoc = "Container"
@@ -861,37 +864,45 @@ function app:ApplyItemOverlay(overlay, itemLink, itemLocation, containerInfo, ba
 		if speciesID then
 			app.OverlayCache[itemLink] = { itemEquipLoc = "Pet", bindType = 2, speciesID = speciesID }
 			processOverlay()
+			return overlay.icon:IsShown()
 		elseif itemID == 82800 then
 			app.OverlayCache[itemLink] = { itemEquipLoc = "Unknown" }
 			processOverlay()
+			return overlay.icon:IsShown()
 		elseif itemLink == "item:1" or itemLink == "item:2" or itemLink == "item:3" or itemLink == "item:4" then
 			processOverlay(tonumber(itemLink:match(":(%d+)")))
+			return overlay.icon:IsShown()
 		else
 			hideOverlay()
-			return
+			return false
 		end
 	elseif app.Unlearnable[itemID] then
 		hideOverlay()
-		return
+		return false
 	else
+		if C_Item.IsItemDataCachedByID(itemID) and C_Item.GetItemInfo(itemLink) then
+			processOverlay(itemID)
+			return overlay.icon:IsShown()
+		end
+
+		hideOverlay()
+		if bagAddon and C_AddOns.IsAddOnLoaded("Baganator") then
+			if C_Item.DoesItemExistByID(itemID) then
+				C_Item.RequestLoadItemDataByID(itemID)
+				return nil
+			end
+			return false
+		end
+
 		C_Item.RequestLoadItemDataByID(itemID)
 		local item = Item:CreateFromItemID(itemID)
 
-		item:ContinueOnItemLoad(function() RunNextFrame(function()
-			if overlay.itemLink ~= itemLink then return end
-			local spellID = select(2, C_Item.GetItemSpell(itemLink))
-			if spellID then
-				local spell = Spell:CreateFromSpellID(spellID)
-				spell:ContinueOnSpellLoad(function() RunNextFrame(function()
-					if overlay.itemLink ~= itemLink then return end
-					app.OverlayCache[itemLink] = nil
-					app.Tooltip[itemLink] = nil
-					processOverlay(itemID)
-				end) end)
-			else
+		item:ContinueOnItemLoad(function()
+			RunNextFrame(function()
 				processOverlay(itemID)
-			end
-		end) end)
+			end)
+		end)
+		return false
 	end
 end
 
