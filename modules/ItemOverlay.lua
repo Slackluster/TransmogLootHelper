@@ -20,131 +20,141 @@ app.Event:Register("ADDON_LOADED", function(addOnName, containsBindings)
 	app:HookItemOverlay()
 end)
 
+
 ------------------
 -- ITEM OVERLAY --
 ------------------
+
+function app:CreateItemOverlay(overlay)
+	if not overlay.text then
+		overlay.text = overlay:CreateFontString(nil, "OVERLAY", "GameFontNormalOutline")
+		overlay.text:SetPoint("CENTER", overlay, 2, 1)
+		overlay.text:SetScale(0.85)
+	end
+
+	if not overlay.icon then
+		overlay.icon = CreateFrame("Frame", nil, overlay)
+		overlay.icon:SetSize(16, 16)
+
+		overlay.texture = overlay.icon:CreateTexture(nil, "ARTWORK")
+		overlay.texture:SetAllPoints(overlay.icon)
+
+		overlay.mask = overlay.icon:CreateMaskTexture()
+		overlay.mask:SetTexture("Interface\\CHARACTERFRAME\\TempPortraitAlphaMask")
+		overlay.mask:SetAllPoints(overlay.texture)
+
+		local frame = CreateFrame("Frame", nil, overlay.icon)
+		frame:SetAllPoints(overlay.texture)
+		overlay.border = frame:CreateTexture(nil, "OVERLAY")
+		overlay.border:SetPoint("CENTER", overlay.texture)
+
+		local frame = CreateFrame("Frame", nil, overlay.icon)
+		frame:SetSize(10, 10)
+		frame:SetPoint("CENTER", overlay.texture)
+		frame:SetFrameLevel(overlay.icon:GetFrameLevel() - 1)
+
+		overlay.animationTexture1 = frame:CreateTexture(nil, "ARTWORK")
+		overlay.animationTexture1:SetAllPoints(frame)
+		overlay.animationTexture1:SetAtlas("ArtifactsFX-SpinningGlowys-Purple", true)
+		overlay.animation1 = overlay.animationTexture1:CreateAnimationGroup()
+
+		local spin = overlay.animation1:CreateAnimation("Rotation")
+		spin:SetDuration(2.5)
+		spin:SetDegrees(-360)
+		spin:SetOrder(1)
+
+		local scale = 2.5
+		local scaleUp = overlay.animation1:CreateAnimation("Scale")
+		scaleUp:SetDuration(1)
+		scaleUp:SetScale(scale, scale)
+		scaleUp:SetOrder(1)
+
+		local spin2 = overlay.animation1:CreateAnimation("Rotation")
+		spin2:SetDuration(2.5)
+		spin2:SetDegrees(-360)
+		spin2:SetOrder(2)
+
+		local scaleDown = overlay.animation1:CreateAnimation("Scale")
+		scaleDown:SetDuration(1)
+		scaleDown:SetScale(1/scale, 1/scale)
+		scaleDown:SetOrder(2)
+
+		overlay.animation1:SetLooping("REPEAT")
+
+		overlay.animationTexture2 = frame:CreateTexture(nil, "ARTWORK")
+		overlay.animationTexture2:SetAllPoints(frame)
+		overlay.animationTexture2:SetTexture("Interface\\AddOns\\TransmogLootHelper\\assets\\cosmetic-icon-glow.png")
+		overlay.animation2 = overlay.animationTexture2:CreateAnimationGroup()
+
+		local scale = 2.5
+		local scaleUp = overlay.animation2:CreateAnimation("Scale")
+		scaleUp:SetDuration(2)
+		scaleUp:SetScale(scale, scale)
+		scaleUp:SetOrder(1)
+
+		local alphaUp1 = overlay.animation2:CreateAnimation("Alpha")
+		alphaUp1:SetDuration(2)
+		alphaUp1:SetFromAlpha(0)
+		alphaUp1:SetToAlpha(0.6)
+		alphaUp1:SetOrder(1)
+
+		local alphaUp2 = overlay.animation2:CreateAnimation("Alpha")
+		alphaUp2:SetDuration(0.5)
+		alphaUp2:SetFromAlpha(0.6)
+		alphaUp2:SetToAlpha(1)
+		alphaUp2:SetOrder(2)
+
+		local alphaDown1 = overlay.animation2:CreateAnimation("Alpha")
+		alphaDown1:SetDuration(0.5)
+		alphaDown1:SetFromAlpha(1)
+		alphaDown1:SetToAlpha(0.6)
+		alphaDown1:SetOrder(3)
+
+		local scaleDown = overlay.animation2:CreateAnimation("Scale")
+		scaleDown:SetDuration(2)
+		scaleDown:SetScale(1/scale, 1/scale)
+		scaleDown:SetOrder(4)
+
+		local alphaDown2 = overlay.animation2:CreateAnimation("Alpha")
+		alphaDown2:SetDuration(2)
+		alphaDown2:SetFromAlpha(0.6)
+		alphaDown2:SetToAlpha(0)
+		alphaDown2:SetOrder(4)
+
+		local pause = overlay.animation2:CreateAnimation("Scale")
+		pause:SetDuration(1)
+		pause:SetScale(1, 1)
+		pause:SetOrder(5)
+
+		overlay.animation2:SetLooping("REPEAT")
+	end
+end
 
 function app:ApplyItemOverlay(overlay, itemLink, itemLocation, containerInfo, bagAddon, additionalInfo, callback)
 	if not itemLink then
 		overlay.itemLink = nil
 		overlay:Hide()
+		if overlay.icon then
+			overlay.icon:Hide()
+		end
 		if overlay.animation1 then
 			overlay.animation1:Stop()
+			overlay.animationTexture1:Hide()
 			overlay.animation2:Stop()
+			overlay.animationTexture2:Hide()
 		end
-		return
+		return false
 	end
 
 	if overlay.itemLink ~= itemLink then
 		overlay.itemLink = itemLink
 		overlay:Hide()
-	end
-
-	local function createOverlay()
-		if not overlay.text then
-			overlay.text = overlay:CreateFontString(nil, "OVERLAY", "GameFontNormalOutline")
-			overlay.text:SetPoint("CENTER", overlay, 2, 1)
-			overlay.text:SetScale(0.85)
-		end
-
-		if not overlay.icon then
-			overlay.icon = CreateFrame("Frame", nil, overlay)
-			overlay.icon:SetSize(16, 16)
-
-			overlay.texture = overlay.icon:CreateTexture(nil, "ARTWORK")
-			overlay.texture:SetAllPoints(overlay.icon)
-
-			overlay.mask = overlay.icon:CreateMaskTexture()
-			overlay.mask:SetTexture("Interface\\CHARACTERFRAME\\TempPortraitAlphaMask")
-			overlay.mask:SetAllPoints(overlay.texture)
-
-			local frame = CreateFrame("Frame", nil, overlay.icon)
-			frame:SetAllPoints(overlay.texture)
-			overlay.border = frame:CreateTexture(nil, "OVERLAY")
-			overlay.border:SetPoint("CENTER", overlay.texture)
-
-			local frame = CreateFrame("Frame", nil, overlay.icon)
-			frame:SetSize(10, 10)
-			frame:SetPoint("CENTER", overlay.texture)
-			frame:SetFrameLevel(overlay.icon:GetFrameLevel() - 1)
-
-			overlay.animationTexture1 = frame:CreateTexture(nil, "ARTWORK")
-			overlay.animationTexture1:SetAllPoints(frame)
-			overlay.animationTexture1:SetAtlas("ArtifactsFX-SpinningGlowys-Purple", true)
-			overlay.animation1 = overlay.animationTexture1:CreateAnimationGroup()
-
-			local spin = overlay.animation1:CreateAnimation("Rotation")
-			spin:SetDuration(2.5)
-			spin:SetDegrees(-360)
-			spin:SetOrder(1)
-
-			local scale = 2.5
-			local scaleUp = overlay.animation1:CreateAnimation("Scale")
-			scaleUp:SetDuration(1)
-			scaleUp:SetScale(scale, scale)
-			scaleUp:SetOrder(1)
-
-			local spin2 = overlay.animation1:CreateAnimation("Rotation")
-			spin2:SetDuration(2.5)
-			spin2:SetDegrees(-360)
-			spin2:SetOrder(2)
-
-			local scaleDown = overlay.animation1:CreateAnimation("Scale")
-			scaleDown:SetDuration(1)
-			scaleDown:SetScale(1/scale, 1/scale)
-			scaleDown:SetOrder(2)
-
-			overlay.animation1:SetLooping("REPEAT")
-
-			overlay.animationTexture2 = frame:CreateTexture(nil, "ARTWORK")
-			overlay.animationTexture2:SetAllPoints(frame)
-			overlay.animationTexture2:SetTexture("Interface\\AddOns\\TransmogLootHelper\\assets\\cosmetic-icon-glow.png")
-			overlay.animation2 = overlay.animationTexture2:CreateAnimationGroup()
-
-			local scale = 2.5
-			local scaleUp = overlay.animation2:CreateAnimation("Scale")
-			scaleUp:SetDuration(2)
-			scaleUp:SetScale(scale, scale)
-			scaleUp:SetOrder(1)
-
-			local alphaUp1 = overlay.animation2:CreateAnimation("Alpha")
-			alphaUp1:SetDuration(2)
-			alphaUp1:SetFromAlpha(0)
-			alphaUp1:SetToAlpha(0.6)
-			alphaUp1:SetOrder(1)
-
-			local alphaUp2 = overlay.animation2:CreateAnimation("Alpha")
-			alphaUp2:SetDuration(0.5)
-			alphaUp2:SetFromAlpha(0.6)
-			alphaUp2:SetToAlpha(1)
-			alphaUp2:SetOrder(2)
-
-			local alphaDown1 = overlay.animation2:CreateAnimation("Alpha")
-			alphaDown1:SetDuration(0.5)
-			alphaDown1:SetFromAlpha(1)
-			alphaDown1:SetToAlpha(0.6)
-			alphaDown1:SetOrder(3)
-
-			local scaleDown = overlay.animation2:CreateAnimation("Scale")
-			scaleDown:SetDuration(2)
-			scaleDown:SetScale(1/scale, 1/scale)
-			scaleDown:SetOrder(4)
-
-			local alphaDown2 = overlay.animation2:CreateAnimation("Alpha")
-			alphaDown2:SetDuration(2)
-			alphaDown2:SetFromAlpha(0.6)
-			alphaDown2:SetToAlpha(0)
-			alphaDown2:SetOrder(4)
-
-			local pause = overlay.animation2:CreateAnimation("Scale")
-			pause:SetDuration(1)
-			pause:SetScale(1, 1)
-			pause:SetOrder(5)
-
-			overlay.animation2:SetLooping("REPEAT")
+		if overlay.icon then
+			overlay.icon:Hide()
 		end
 	end
-	createOverlay()
+
+	app:CreateItemOverlay(overlay)
 
 	local function hideOverlay()
 		overlay:Hide()

@@ -14,28 +14,12 @@ app.Event:Register("ADDON_LOADED", function(addOnName, containsBindings)
 			end,
 			function(itemButton)
 				local overlay = CreateFrame("Frame", nil, itemButton)
-				app:ApplyItemOverlay(overlay, "item:65500")
+				app:CreateItemOverlay(overlay)
 				overlay.icon.padding = -2
 				overlay.icon.overlay = overlay
 				return overlay.icon
 			end,
 			{ corner = "top_right", priority = 1 }
 		)
-
-		hooksecurefunc(api, "UpdateOverlay", function() Baganator.API.RequestItemButtonsRefresh() end)
-		C_Timer.After(5, function()
-			local skin = Baganator.API.Skins.GetCurrentSkin()
-			local frame = {}
-			frame[1] = _G["Baganator_SingleViewBackpackViewFrame" .. skin]
-			frame[2] = _G["Baganator_CategoryViewBackpackViewFrame" .. skin]
-
-			for i = 1, 4 do
-				if frame[i] then
-					frame[i]:HookScript("OnShow", function()
-						Baganator.API.RequestItemButtonsRefresh()
-					end)
-				end
-			end
-		end)
 	end)
 end)
