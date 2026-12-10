@@ -1108,7 +1108,7 @@ app.Event:Register("CHAT_MSG_LOOT", function(text, playerName, languageName, cha
 			else
 				app:AddFilteredLoot(itemLink, itemID, itemTexture, playerName, itemType, L.FILTER_REASON_KNOWN)
 			end
-		elseif app:GetBonding(itemLink) ~= "BoE" then
+		elseif app:GetBonding(itemLink) == "BoP" then
 			local function findItem(itemID)
 				local tradeable = false
 				local found = false
