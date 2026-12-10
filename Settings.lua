@@ -469,6 +469,14 @@ function app:CreateSettings()
 		app:SettingsChanged()
 	end
 
+	local function sync(variable)
+		return function()
+			if SlackersTweakSuite_Settings then
+				SlackersTweakSuite_Settings[variable] = app.Settings[variable]
+			end
+		end
+	end
+
 	-- Settings
 	category, layout = Settings.RegisterVerticalLayoutCategory(app.Name)
 	Settings.RegisterAddOnCategory(category)
@@ -610,17 +618,17 @@ function app:CreateSettings()
 	category, layout = Settings.RegisterVerticalLayoutSubcategory(app.SettingsCategory, L.TWEAKS)
 	Settings.RegisterAddOnCategory(category)
 
-	local parentSetting, parentCheckbox = checkbox("instantCatalyst", L.INSTANT_CATALYST, L.INSTANT_CATALYST_DESC, true)
+	local parentSetting, parentCheckbox = checkbox("instantCatalyst", L.INSTANT_CATALYST, L.INSTANT_CATALYST_DESC, true, sync("instantCatalyst"))
 
-	checkbox("instantCatalystTooltip", L.SHOW_TOOLTIP,L.SHOW_TOOLTIP_SETTING_DESC, true, nil, parentSetting, parentCheckbox)
+	checkbox("instantCatalystTooltip", L.SHOW_TOOLTIP, L.SHOW_TOOLTIP_SETTING_DESC, true, sync("instantCatalystTooltip"), parentSetting, parentCheckbox)
 
-	local parentSetting, parentCheckbox = checkbox("instantVault", L.INSTANT_VAULT, L.INSTANT_VAULT_DESC, true)
+	local parentSetting, parentCheckbox = checkbox("instantVault", L.INSTANT_VAULT, L.INSTANT_VAULT_DESC, true, sync("instantVault"))
 
-	checkbox("instantVaultTooltip", L.SHOW_TOOLTIP,L.SHOW_TOOLTIP_SETTING_DESC, true, nil, parentSetting, parentCheckbox)
+	checkbox("instantVaultTooltip", L.SHOW_TOOLTIP, L.SHOW_TOOLTIP_SETTING_DESC, true, sync("instantVaultTooltip"), parentSetting, parentCheckbox)
 
-	checkbox("vendorAll", L.DISABLE_VENDOR_FILTER, L.DISABLE_VENDOR_FILTER_DESC, true)
+	checkbox("vendorAll", L.DISABLE_VENDOR_FILTER, L.DISABLE_VENDOR_FILTER_DESC, true, sync("vendorAll"))
 
-	checkbox("hideGroupRolls", L.HIDE_LOOT_ROLL_WINDOW, string.format(L.HIDE_LOOT_ROLL_WINDOW_DESC, "|cff00CCFF/loot|r"), false)
+	checkbox("hideGroupRolls", L.HIDE_LOOT_ROLL_WINDOW, string.format(L.HIDE_LOOT_ROLL_WINDOW_DESC, "|cff00CCFF/loot|r"), false, sync("hideGroupRolls"))
 
 	end
 end
