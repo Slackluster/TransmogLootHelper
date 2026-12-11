@@ -2,7 +2,7 @@
 -- Transmog Loot Helper: ptBR.lua --
 ------------------------------------
 -- Portuguese (Brazil) localisation
--- Translator(s):
+-- Translator(s): drsleo
 
 if GetLocale() ~= "ptBR" then return end
 local appName, app = ...
@@ -26,7 +26,7 @@ L.JOIN_DISCORD_SERVER =                  "Entre no servidor do Discord."
 L.CTRL_C_COPY =                          "Ctrl+C para copiar:"
 L.LINK_COPIED =                          "Link copiado para a área de transferência"
 
-L.KEYBINDINGS_AND_SLASH_COMMANDS =       SETTINGS_KEYBINDINGS_LABEL .. " e comandos de barra" -- "Keybindings"
+L.KEYBINDINGS_AND_SLASH_COMMANDS =       SETTINGS_KEYBINDINGS_LABEL .. "Atalhos de teclado" -- "Keybindings"
 _G["BINDING_NAME_TLH_TOGGLEWINDOW"] =    app.NameShort .. ": Alternar janela"
 L.TOGGLE_TRACKING_WINDOW =               "Alternar janela de rastreamento"
 L.RESET_WINDOW_POSITION =                "Redefinir posição da janela de rastreamento"
@@ -49,22 +49,22 @@ L.BOTTOM_RIGHT =                         "Inferior direito"
 L.OVERLAP_ISSUES_NONE =                  "Nenhum problema de sobreposição conhecido."
 L.OVERLAP_ISSUES_QUALITY =               "Isso pode se sobrepor à qualidade de um item criado."
 L.ICON_STYLE =                           "Estilo do ícone"
-L.ICON_STYLE_DESC =                      "O estilo do ícone de estado."
+L.ICON_STYLE_DESC =                      "O estilo do ícone de status."
 L.ICON_STYLE_FANCYCIRCLE =               "Círculo ornamentado"
-L.ICON_STYLE_FANCYCIRCLE_DESC =          "Ícone de tipo com borda redonda de estado no canto"
+L.ICON_STYLE_FANCYCIRCLE_DESC =          "Ícone de tipo com borda de status arredondada no canto"
 L.ICON_STYLE_SIMPLECIRCLE =              "Círculo simples"
-L.ICON_STYLE_SIMPLECIRCLE_DESC =         "Ícone de estado com fundo circular simples no canto"
+L.ICON_STYLE_SIMPLECIRCLE_DESC =         "Ícone de status com fundo circular simples no canto"
 L.ICON_STYLE_SIMPLEICON =                "Ícone simples"
-L.ICON_STYLE_SIMPLEICON_DESC =           "Ícone de estado no canto"
+L.ICON_STYLE_SIMPLEICON_DESC =           "Ícone de status no canto"
 L.ICON_STYLE_COSMETICICON =              "Ícone cosmético"
-L.ICON_STYLE_COSMETICICON_DESC =         "Borda de estado no canto (sem animação)"
+L.ICON_STYLE_COSMETICICON_DESC =         "Borda de status no canto (sem animação)"
 L.ICON_ANIMATION =                       "Animação do ícone"
-L.ICON_ANIMATION_DESC =                  "Exibe um efeito espiral animado nos ícones de itens aprendíveis e utilizáveis."
+L.ICON_ANIMATION_DESC =                  "Exibe um efeito espiral animado nos ícones de itens que podem ser aprendidos ou utilizados."
 L.ICON_LEARNED =                         "Ícone de itens aprendidos"
 L.ICON_LEARNED_DESC =                    "Mostra um ícone para indicar que os colecionáveis rastreados abaixo já foram aprendidos."
 L.DEFAULT =                              CHAT_DEFAULT -- "Default"
 L.ICON_LEARNED_DESC2 =                   "Você pode definir um estilo separado para ícones de itens aprendidos."
-L.BINDING_TEXT =                         "Texto do atalho de tecla"
+L.BINDING_TEXT =                         "Texto de vinculação"
 L.BINDING_TEXT_DESC =                    "Mostra um indicador de texto para itens Vinculados ao Equipar (BoE), Vinculados ao Bando de Guerra (BoA) e Vinculados ao Bando de Guerra até Equipar (WuE)."
 
 L.PREVIEW =                              "Prévia:"
@@ -104,7 +104,7 @@ L.TRACK_PER_CHARACTER_ICON_DESC =        "Mostrar receitas já aprendidas como a
 L.DECOR =                                CATALOG_SHOP_TYPE_DECOR -- "Decor"
 L.DECOR_ICON_DESC =                      "Mostra um ícone se você não possui uma decoração de moradia."
 L.ONLY_HOUSE_XP =                        "Somente com EXP da Casa"
-L.ONLY_HOUSE_XP_ICON_DESC =              "Mostrar o ícone apenas para decorações de moradia que concedem EXP da Casa."
+L.ONLY_HOUSE_XP_ICON_DESC =              "Exibir o ícone apenas para itens de decoração que concedem EXP da Casa."
 
 L.OTHER_INFORMATION =                    "Outras informações"
 L.QUEST_REWARD_SELL_VALUE =              "Valor de venda das recompensas de missão"
@@ -145,10 +145,10 @@ L.HIDE_LOOT_ROLL_WINDOW =                "Ocultar janela de rolagem de saque"
 L.HIDE_LOOT_ROLL_WINDOW_DESC =           "Oculta a janela de rolagem do saque e seus resultados. Você pode exibi-la novamente com %s." -- %s becomes "/loot"
 
 -- Item overlay
-L.BINDTEXT_WUE =                         "Vinculado ao Bando de Guerra até Equipar" -- Abbreviation for "Warbound until Equipped"
-L.BINDTEXT_BOP =                         "Vinculado ao pegar" -- Abbreviation for "Binds on Pickup"
-L.BINDTEXT_BOE =                         "Vinculado ao equipar" -- Abbreviation for "Binds on Equip"
-L.BINDTEXT_BOA =                         "Vinculado à conta" -- Abbreviation for "Binds to Account" (Warbound)
+L.BINDTEXT_WUE =                         "WuE" -- Abbreviation for "Warbound until Equipped"
+L.BINDTEXT_BOP =                         "BoP" -- Abbreviation for "Binds on Pickup"
+L.BINDTEXT_BOE =                         "BoE" -- Abbreviation for "Binds on Equip"
+L.BINDTEXT_BOA =                         "BoA" -- Abbreviation for "Binds to Account" (Warbound)
 L.RECIPE_UNCACHED =                      "Abra esta profissão para atualizar o estado da receita na coleção."
 L.LEARN_UNBOUND =                        "Venda, destrua ou desencante este item para aprender sua aparência."
 L.BUGGED_ITEM =                          "Este item está com problemas e talvez não seja possível aprender sua aparência."
