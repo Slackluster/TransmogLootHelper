@@ -145,10 +145,10 @@ L.HIDE_LOOT_ROLL_WINDOW =                "Beutewurffenster ausblenden"
 L.HIDE_LOOT_ROLL_WINDOW_DESC =           "Blendet das Fenster mit Beutewürfen und ihren Ergebnissen aus. Du kannst es mit %s wieder einblenden." -- %s becomes "/loot"
 
 -- Item overlay
-L.BINDTEXT_WUE =                         "Bis zum Anlegen kriegsmeutengebunden" -- Abbreviation for "Warbound until Equipped"
-L.BINDTEXT_BOP =                         "Beim Aufheben gebunden" -- Abbreviation for "Binds on Pickup"
-L.BINDTEXT_BOE =                         "Beim Anlegen gebunden" -- Abbreviation for "Binds on Equip"
-L.BINDTEXT_BOA =                         "Accountgebunden" -- Abbreviation for "Binds to Account" (Warbound)
+L.BINDTEXT_WUE =                         "WuE" -- Abbreviation for "Warbound until Equipped"
+L.BINDTEXT_BOP =                         "BoP" -- Abbreviation for "Binds on Pickup"
+L.BINDTEXT_BOE =                         "BoE" -- Abbreviation for "Binds on Equip"
+L.BINDTEXT_BOA =                         "BoA" -- Abbreviation for "Binds to Account" (Warbound)
 L.RECIPE_UNCACHED =                      "Bitte öffne diesen Beruf, um den Sammlungsstatus des Rezepts zu aktualisieren."
 L.LEARN_UNBOUND =                        "Verkaufe, zerstöre oder entzaubere diesen Gegenstand, um sein Aussehen zu erlernen."
 L.BUGGED_ITEM =                          "Dieser Gegenstand ist fehlerhaft und sein Aussehen kann möglicherweise nicht erlernt werden."

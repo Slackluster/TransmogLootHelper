@@ -145,10 +145,10 @@ L.HIDE_LOOT_ROLL_WINDOW =                "隐藏掷骰窗口"
 L.HIDE_LOOT_ROLL_WINDOW_DESC =           "隐藏显示掷骰及其结果的窗口。您可以使用%s再次显示窗口。" -- %s becomes "/loot"
 
 -- Item overlay
-L.BINDTEXT_WUE =                         "WuE"
-L.BINDTEXT_BOP =                         "BoP"
-L.BINDTEXT_BOE =                         "BoE"
-L.BINDTEXT_BOA =                         "BoA"
+L.BINDTEXT_WUE =                         "WuE" -- Abbreviation for "Warbound until Equipped"
+L.BINDTEXT_BOP =                         "BoP" -- Abbreviation for "Binds on Pickup"
+L.BINDTEXT_BOE =                         "BoE" -- Abbreviation for "Binds on Equip"
+L.BINDTEXT_BOA =                         "BoA" -- Abbreviation for "Binds to Account" (Warbound)
 L.RECIPE_UNCACHED =                      "请打开此专业以更新配方的收集状态。"
 L.LEARN_UNBOUND =                        "出售、摧毁或分解此物品，以解锁其外观。"
 L.BUGGED_ITEM =                          "此物品可能存在错误，导致无法解锁外观。"

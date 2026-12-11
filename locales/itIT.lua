@@ -145,10 +145,10 @@ L.HIDE_LOOT_ROLL_WINDOW =                "Nascondi la finestra dei tiri del bott
 L.HIDE_LOOT_ROLL_WINDOW_DESC =           "Nasconde la finestra dei tiri del bottino e dei risultati. Puoi mostrarla di nuovo con %s." -- %s becomes "/loot"
 
 -- Item overlay
-L.BINDTEXT_WUE =                         "Vincolato alla Brigata fino all'equipaggiamento" -- Abbreviation for "Warbound until Equipped"
-L.BINDTEXT_BOP =                         "Vincolato alla raccolta" -- Abbreviation for "Binds on Pickup"
-L.BINDTEXT_BOE =                         "Vincolato all'equipaggiamento" -- Abbreviation for "Binds on Equip"
-L.BINDTEXT_BOA =                         "Vincolato all'account" -- Abbreviation for "Binds to Account" (Warbound)
+L.BINDTEXT_WUE =                         "WuE" -- Abbreviation for "Warbound until Equipped"
+L.BINDTEXT_BOP =                         "BoP" -- Abbreviation for "Binds on Pickup"
+L.BINDTEXT_BOE =                         "BoE" -- Abbreviation for "Binds on Equip"
+L.BINDTEXT_BOA =                         "BoA" -- Abbreviation for "Binds to Account" (Warbound)
 L.RECIPE_UNCACHED =                      "Apri questa professione per aggiornare lo stato della ricetta nella collezione."
 L.LEARN_UNBOUND =                        "Vendi, distruggi o disincanta questo oggetto per apprenderne l'aspetto."
 L.BUGGED_ITEM =                          "Questo oggetto è difettoso e il suo aspetto potrebbe non essere apprendibile."

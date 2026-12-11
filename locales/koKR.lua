@@ -145,10 +145,10 @@ L.HIDE_LOOT_ROLL_WINDOW =                "전리품 주사위 창 숨기기"
 L.HIDE_LOOT_ROLL_WINDOW_DESC =           "전리품 주사위 및 결과 창을 숨깁니다. %s을(를) 사용하면 다시 표시할 수 있습니다." -- %s becomes "/loot"
 
 -- Item overlay
-L.BINDTEXT_WUE =                         "착용 전까지 전투부대 귀속" -- Abbreviation for "Warbound until Equipped"
-L.BINDTEXT_BOP =                         "획득 시 귀속" -- Abbreviation for "Binds on Pickup"
-L.BINDTEXT_BOE =                         "착용 시 귀속" -- Abbreviation for "Binds on Equip"
-L.BINDTEXT_BOA =                         "계정 귀속" -- Abbreviation for "Binds to Account" (Warbound)
+L.BINDTEXT_WUE =                         "WuE" -- Abbreviation for "Warbound until Equipped"
+L.BINDTEXT_BOP =                         "BoP" -- Abbreviation for "Binds on Pickup"
+L.BINDTEXT_BOE =                         "BoE" -- Abbreviation for "Binds on Equip"
+L.BINDTEXT_BOA =                         "BoA" -- Abbreviation for "Binds to Account" (Warbound)
 L.RECIPE_UNCACHED =                      "이 제조법의 수집 상태를 갱신하려면 해당 전문 기술을 여세요."
 L.LEARN_UNBOUND =                        "이 아이템을 판매, 파괴 또는 마력 추출하여 형상을 수집하세요."
 L.BUGGED_ITEM =                          "이 아이템에는 버그가 있어 형상을 수집하지 못할 수 있습니다."

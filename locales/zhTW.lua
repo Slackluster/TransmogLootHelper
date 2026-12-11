@@ -145,10 +145,10 @@ L.HIDE_LOOT_ROLL_WINDOW =                "隱藏戰利品擲骰視窗"
 L.HIDE_LOOT_ROLL_WINDOW_DESC =           "隱藏顯示戰利品擲骰及結果的視窗。你可以使用 %s 再次顯示。" -- %s becomes "/loot"
 
 -- Item overlay
-L.BINDTEXT_WUE =                         "裝備前戰隊綁定" -- Abbreviation for "Warbound until Equipped"
-L.BINDTEXT_BOP =                         "拾取後綁定" -- Abbreviation for "Binds on Pickup"
-L.BINDTEXT_BOE =                         "裝備後綁定" -- Abbreviation for "Binds on Equip"
-L.BINDTEXT_BOA =                         "帳號綁定" -- Abbreviation for "Binds to Account" (Warbound)
+L.BINDTEXT_WUE =                         "WuE" -- Abbreviation for "Warbound until Equipped"
+L.BINDTEXT_BOP =                         "BoP" -- Abbreviation for "Binds on Pickup"
+L.BINDTEXT_BOE =                         "BoE" -- Abbreviation for "Binds on Equip"
+L.BINDTEXT_BOA =                         "BoA" -- Abbreviation for "Binds to Account" (Warbound)
 L.RECIPE_UNCACHED =                      "請開啟這個專業技能，以更新配方的收藏狀態。"
 L.LEARN_UNBOUND =                        "出售、摧毀或分解此物品，以學會它的外觀。"
 L.BUGGED_ITEM =                          "此物品可能有錯誤，導致無法學會外觀。"
