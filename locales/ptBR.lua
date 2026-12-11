@@ -2,7 +2,7 @@
 -- Transmog Loot Helper: ptBR.lua --
 ------------------------------------
 -- Portuguese (Brazil) localisation
--- Translator(s):
+-- Translator(s): drsleo
 
 if GetLocale() ~= "ptBR" then return end
 local appName, app = ...
