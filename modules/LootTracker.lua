@@ -377,6 +377,8 @@ function app:UpdateWindow()
 	local maxLength2 = 0
 	local maxLength3 = 0
 	app.WeaponRow = {}
+	app.ArmourRow = {}
+	app.FilteredRow = {}
 
 	if not app.Window.Weapons then
 		app.Window.Weapons = CreateFrame("Button", nil, app.Window.Child)
@@ -692,7 +694,7 @@ function app:UpdateWindow()
 			row:SetScript("OnClick", function(self, button)
 				if button == "LeftButton" then
 					if IsShiftKeyDown() then
-						ChatEditChatFrameUtil.InsertLink_InsertLink(lootInfo.item)
+						ChatFrameUtil.InsertLink(lootInfo.item)
 					elseif IsAltKeyDown() and InCombatLockdown() then
 						app:Print(ERR_AFFECTING_COMBAT .. ".")
 					elseif IsAltKeyDown() then
@@ -865,16 +867,15 @@ function app:UpdateWindow()
 				ShoppingTooltip1:Hide()
 			end)
 			row:SetScript("OnClick", function(self, button)
-				if button == "LeftButton" then
+				if button == "LeftButton" and IsShiftKeyDown() then
+					ChatFrameUtil.InsertLink(lootInfo.item)
+				elseif button == "RightButton" then
 					if IsShiftKeyDown() then
-						ChatFrameUtil.InsertLink(lootInfo.item)
+						table.remove(app.FilteredLoot, lootInfo.index)
+						RunNextFrame(function() app:UpdateWindow() end)
 					else
-						app:Print("Debugging " .. lootInfo.item .. "  |  Filter reason: " .. lootInfo.playerShort .. "  |  itemType: " .. lootInfo.itemType .. "  |  Looted by: " ..lootInfo.player)
+						app:Print("Debugging " .. lootInfo.item .. "  |  Filter reason: " .. lootInfo.playerShort .. "  |  itemType: " .. lootInfo.itemType .. "  |  Looted by: " .. lootInfo.player)
 					end
-				elseif button == "RightButton" and IsShiftKeyDown() then
-					table.remove(app.FilteredLoot, lootInfo.index)
-					RunNextFrame(function() app:UpdateWindow() end)
-					do return end
 				end
 			end)
 
