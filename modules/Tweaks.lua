@@ -111,12 +111,19 @@ end)
 
 app.Event:Register("START_LOOT_ROLL", function(rollID, rollTime, lootHandle)
 	if app.Settings.hideGroupRolls and GroupLootHistoryFrame then
-		local hidden = false
-		GroupLootHistoryFrame:HookScript("OnShow", function()
-			if hidden == false then
-				GroupLootHistoryFrame:Hide()
-				hidden = true
-			end
-		end)
+		if not app.Flag.GroupLootHook then
+			GroupLootHistoryFrame:HookScript("OnShow", function()
+				if app.Flag.HideGroupLoot then
+					if app.Settings.hideGroupRolls then
+						GroupLootHistoryFrame:Hide()
+					end
+					app.Flag.HideGroupLoot = false
+				end
+			end)
+
+			app.Flag.GroupLootHook = true
+		end
+
+		app.Flag.HideGroupLoot = true
 	end
 end)
