@@ -17,6 +17,13 @@ function app:CacheRecipe(spellID, isSpell, isLearned)
 		app.Cache.Recipes[spellID] = { learned = false, knownBy = {} }
 	end
 
+	local entry = app.Cache.Recipes[spellID]
+	if entry.learned and type(entry.knownBy) == "table" then
+		for i = 1, #entry.knownBy do
+			if entry.knownBy[i] == app.CharacterName then return end
+		end
+	end
+
 	local recipeInfo = C_TradeSkillUI.GetRecipeInfo(spellID)
 	local categoryID = recipeInfo and recipeInfo.categoryID
 	if not categoryID then return end
