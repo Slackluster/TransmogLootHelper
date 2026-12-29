@@ -17,10 +17,9 @@ function app:CacheRecipe(spellID, isSpell, isLearned)
 		app.Cache.Recipes[spellID] = { learned = false, knownBy = {} }
 	end
 
-	local entry = app.Cache.Recipes[spellID]
-	if entry.learned and type(entry.knownBy) == "table" then
-		for i = 1, #entry.knownBy do
-			if entry.knownBy[i] == app.CharacterName then return end
+	if app.Cache.Recipes[spellID].learned and type(app.Cache.Recipes[spellID].knownBy) == "table" then
+		for i = 1, #app.Cache.Recipes[spellID].knownBy do
+			if app.Cache.Recipes[spellID].knownBy[i] == app.CharacterName then return end
 		end
 	end
 
