@@ -109,14 +109,20 @@ end)
 -- GROUP LOOT ROLL FRAME --
 ---------------------------
 
+local hideNext = setmetatable({}, { __mode = "k" })
+local function hideRollHistory(frame)
+	if hideNext[frame] then
+		hideNext[frame] = false
+		frame:Hide()
+	end
+end
+
 app.Event:Register("START_LOOT_ROLL", function(rollID, rollTime, lootHandle)
 	if app.Settings.hideGroupRolls and GroupLootHistoryFrame then
-		local hidden = false
-		GroupLootHistoryFrame:HookScript("OnShow", function()
-			if hidden == false then
-				GroupLootHistoryFrame:Hide()
-				hidden = true
-			end
-		end)
+		local frame = GroupLootHistoryFrame
+		if hideNext[frame] == nil then
+			frame:HookScript("OnShow", hideRollHistory)
+		end
+		hideNext[frame] = true
 	end
 end)
