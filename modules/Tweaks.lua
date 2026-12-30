@@ -120,10 +120,8 @@ app.Event:Register("START_LOOT_ROLL", function(rollID, rollTime, lootHandle)
 					app.Flag.HideGroupLoot = false
 				end
 			end)
-
 			app.Flag.GroupLootHook = true
 		end
-
 		app.Flag.HideGroupLoot = true
 	end
 end)
